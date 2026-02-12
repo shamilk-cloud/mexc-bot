@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: mexc-range-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: MEXC_API_KEY
+        sync: false
+      - key: MEXC_API_SECRET
+        sync: false
+      - key: SYMBOL
+        value: AZENUSDT
+      - key: LOWER_BOUND
+        value: "0.10"
+      - key: UPPER_BOUND
+        value: "0.15"
+      - key: STOP_LOSS
+        value: "5"
+      - key: TRADE_AMOUNT
+        value: "10"
